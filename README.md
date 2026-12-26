@@ -26,3 +26,22 @@ https://raw.githubusercontent.com/mickeu/Reka/main/YouTube.Enhance.rkmod
 ```
 
 「YouTube 策略组」按自己配置里的策略组选择。翻译语言填 Google Translate 语言代码，`off` 关闭。
+
+## Surge 版（原图标）
+
+`.rkmod` 原生模块图标只支持系统图标；要原彩色图标用 Surge 版，作者、分类、图标与原模块一致，脚本已适配 Reka 存储：
+
+```
+https://raw.githubusercontent.com/mickeu/Reka/main/PingMe.sgmodule
+https://raw.githubusercontent.com/mickeu/Reka/main/YouTube.Enhance.sgmodule
+```
+
+在 Reka 导入后，策略组参数按自己配置选择。
+
+## 拼多多打卡（自动获取 CK）
+
+```
+https://raw.githubusercontent.com/mickeu/Reka/main/Pinduoduo.rkmod
+```
+
+首次导入后打开拼多多「百亿补贴会员」打卡页一次自动抓 CK，之后每天 08:18 自动打卡，也可点首页面板手动运行。
