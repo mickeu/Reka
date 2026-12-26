@@ -6,8 +6,8 @@ meta:
   name:
     zh-Hans: PingMe 签到整合版
     en: PingMe Sign-in
-  description: 整合 PingMe 抓 Cookie + 签到 + 视频奖励，支持策略组参数。由 Surge 模块转换，脚本已适配 Reka。
-  version: 1.0.0
+  description: 整合 PingMe 抓 Cookie + 签到 + 视频奖励，支持策略组参数。由 Surge 模块转换，脚本已适配 Reka。作者：mickeu
+  version: 1.0.1
   author: mickeu
   homepage: https://github.com/mickeu/Reka
   icon: https://raw.githubusercontent.com/axhani/icon/refs/heads/main/pingme&wetalk.png
