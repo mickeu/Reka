@@ -25,18 +25,7 @@ https://raw.githubusercontent.com/mickeu/Reka/main/PingMe.rkmod
 https://raw.githubusercontent.com/mickeu/Reka/main/YouTube.Enhance.rkmod
 ```
 
-「YouTube 策略组」按自己配置里的策略组选择。翻译语言填 Google Translate 语言代码，`off` 关闭。
-
-## Surge 版（原图标）
-
-`.rkmod` 原生模块图标只支持系统图标；要原彩色图标用 Surge 版，作者、分类、图标与原模块一致，脚本已适配 Reka 存储：
-
-```
-https://raw.githubusercontent.com/mickeu/Reka/main/PingMe.sgmodule
-https://raw.githubusercontent.com/mickeu/Reka/main/YouTube.Enhance.sgmodule
-```
-
-在 Reka 导入后，策略组参数按自己配置选择。
+「YouTube 策略组」按自己配置里的策略组选择。字幕翻译、歌词翻译在模块参数里下拉选择语言，选「关闭」则不翻译。
 
 ## 拼多多打卡（自动获取 CK）
 
