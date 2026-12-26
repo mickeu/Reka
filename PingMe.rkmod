@@ -7,7 +7,7 @@ meta:
     zh-Hans: PingMe 签到整合版
     en: PingMe Sign-in
   description: 整合 PingMe 抓 Cookie + 签到 + 视频奖励，支持策略组参数。由 Surge 模块转换，脚本已适配 Reka。作者：mickeu
-  version: 1.0.2
+  version: 1.0.3
   author: mickeu
   homepage: https://github.com/mickeu/Reka
   icon: checkmark.seal.fill
@@ -259,7 +259,7 @@ scripts:
                                   settled = true;
                                   clearTimeout(timer);
                                   if (error) reject({transport: true, error});
-                                  else resolve(Object.assign({}, response, {body}));
+                                  else { let b = body; if (typeof b !== 'string') { if (response && typeof response.body === 'string') b = response.body; else if (b && typeof TextDecoder !== 'undefined') { try { b = new TextDecoder().decode(b); } catch (_) { b = String(b); } } else b = b == null ? '' : String(b); } console.log(path + ' status=' + (response && (response.status || response.statusCode)) + ' bodyType=' + typeof body + ' len=' + (b ? b.length : 0) + ' head=' + String(b || '').slice(0, 40).replace(/[^\x20-\x7e]/g, '?')); resolve(Object.assign({}, response, {body: b})); }
                               });
                           } catch (_) {
                               settled = true;
@@ -534,7 +534,7 @@ scripts:
           delete headers['Content-Length']; delete headers['content-length'];
           delete headers[':authority']; delete headers[':method']; delete headers[':path']; delete headers[':scheme'];
           // Surge $httpClient 在 HTTP/2 下不允许 Host 字段（会告警），且会自动从 URL 生成 :authority，这里显式删除避免告警
-          delete headers['Host']; delete headers['host'];
+          delete headers['Host']; delete headers['host']; delete headers['Accept-Encoding']; delete headers['accept-encoding'];
           headers['Accept'] = headers['Accept'] || 'application/json';
           if (ua) {
               Object.keys(headers).forEach(k => {
@@ -670,7 +670,7 @@ scripts:
                                   settled = true;
                                   clearTimeout(timer);
                                   if (error) reject({transport: true, error});
-                                  else resolve(Object.assign({}, response, {body}));
+                                  else { let b = body; if (typeof b !== 'string') { if (response && typeof response.body === 'string') b = response.body; else if (b && typeof TextDecoder !== 'undefined') { try { b = new TextDecoder().decode(b); } catch (_) { b = String(b); } } else b = b == null ? '' : String(b); } console.log(path + ' status=' + (response && (response.status || response.statusCode)) + ' bodyType=' + typeof body + ' len=' + (b ? b.length : 0) + ' head=' + String(b || '').slice(0, 40).replace(/[^\x20-\x7e]/g, '?')); resolve(Object.assign({}, response, {body: b})); }
                               });
                           } catch (_) {
                               settled = true;
@@ -945,7 +945,7 @@ scripts:
           delete headers['Content-Length']; delete headers['content-length'];
           delete headers[':authority']; delete headers[':method']; delete headers[':path']; delete headers[':scheme'];
           // Surge $httpClient 在 HTTP/2 下不允许 Host 字段（会告警），且会自动从 URL 生成 :authority，这里显式删除避免告警
-          delete headers['Host']; delete headers['host'];
+          delete headers['Host']; delete headers['host']; delete headers['Accept-Encoding']; delete headers['accept-encoding'];
           headers['Accept'] = headers['Accept'] || 'application/json';
           if (ua) {
               Object.keys(headers).forEach(k => {
