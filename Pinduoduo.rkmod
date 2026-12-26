@@ -8,7 +8,7 @@ meta:
   description: '🛒 自动捕获拼多多登录凭证（CK），每日定时为「百亿补贴会员」页自动打卡签到并推送结果。首次使用：打开拼多多 → 百亿补贴会员打卡页一次，自动抓 CK；之后每天到点自动打卡。
 
     作者：TG@ZenMoFiShi（QX 原版）/ mickeu（Surge 移植）'
-  version: 1.0.0
+  version: 1.0.1
   author: TG@ZenMoFiShi（QX 原版）/ mickeu（Surge 移植）
   homepage: https://github.com/mickeu/surge
   icon: cart.fill
@@ -18,7 +18,7 @@ permissions:
   - m.pinduoduo.net
   - api.pinduoduo.com
   - mobile.yangkeduo.com
-  notifications: true
+  notify: true
 arguments:
   cron:
     type: string

@@ -8,7 +8,7 @@ meta:
   description: '🔄 整合百度贴吧抓Cookie + 自动签到 + 面板手动签到，一个模块搞定。打开贴吧 App 点「我的」自动抓 Cookie，成功后关掉抓参开关。
 
     作者：mickeu'
-  version: 1.0.0
+  version: 1.0.1
   author: mickeu
   icon: t.square.fill
   category: mickeu
@@ -17,7 +17,7 @@ permissions:
   - tieba.baidu.com
   - c.tieba.baidu.com
   - tiebac.baidu.com
-  notifications: true
+  notify: true
 arguments:
   cookie_enabled:
     type: bool
