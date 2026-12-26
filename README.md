@@ -45,3 +45,11 @@ https://raw.githubusercontent.com/mickeu/Reka/main/Pinduoduo.rkmod
 ```
 
 首次导入后打开拼多多「百亿补贴会员」打卡页一次自动抓 CK，之后每天 08:18 自动打卡，也可点首页面板手动运行。
+
+## 百度贴吧签到整合版
+
+```
+https://raw.githubusercontent.com/mickeu/Reka/main/TieBa.rkmod
+```
+
+打开贴吧 App 点「我的」自动抓 Cookie，成功后关掉抓参开关；默认每天 0:30 和 12:30 自动签到，也可点首页面板手动签到。
