@@ -7,7 +7,7 @@ meta:
     zh-Hans: Youtube (Music) Enhance
     en: Youtube (Music) Enhance
   description: 适用于 Youtube & Youtube Music。exit node/tailnet 入站设备放行，避免 UDP REJECT 导致 tailnet 设备打不开 YouTube。由 Surge 模块转换。作者：mickeu
-  version: 1.0.3
+  version: 1.0.4
   author: mickeu
   homepage: https://github.com/mickeu/Reka
   icon: play.rectangle.fill
@@ -114,5 +114,11 @@ scripts:
     binary-body-mode: true
     max-size: -1
     timeout: 5
-    argument: '{"lyricLang":"{{arg.lyric-lang}}","captionLang":"{{arg.caption-lang}}","blockUpload":{{arg.block-upload}},"blockImmersive":{{arg.block-immersive}},"blockShorts":{{arg.block-shorts}},"debug":{{arg.debug}}}'
+    args:
+      lyricLang: $arg.lyric-lang
+      captionLang: $arg.caption-lang
+      blockUpload: $arg.block-upload
+      blockImmersive: $arg.block-immersive
+      blockShorts: $arg.block-shorts
+      debug: $arg.debug
     source: youtube-response
