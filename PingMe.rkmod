@@ -3,12 +3,15 @@ kind: module
 
 meta:
   id: mickeu.pingme
-  name: PingMe 签到整合版
+  name:
+    zh-Hans: PingMe 签到整合版
+    en: PingMe Sign-in
   description: 整合 PingMe 抓 Cookie + 签到 + 视频奖励，支持策略组参数。由 Surge 模块转换，脚本已适配 Reka。
   version: 1.0.0
   author: mickeu
   homepage: https://github.com/mickeu/Reka
-  category: signin
+  icon: https://raw.githubusercontent.com/axhani/icon/refs/heads/main/pingme&wetalk.png
+  category: mickeu
   tags: [pingme, signin]
   platforms: [ios, macos]
 
