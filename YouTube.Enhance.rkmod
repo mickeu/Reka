@@ -7,7 +7,7 @@ meta:
     zh-Hans: Youtube (Music) Enhance
     en: Youtube (Music) Enhance
   description: 适用于 Youtube & Youtube Music。exit node/tailnet 入站设备放行，避免 UDP REJECT 导致 tailnet 设备打不开 YouTube。由 Surge 模块转换。作者：mickeu
-  version: 1.0.4
+  version: 1.0.5
   author: mickeu
   homepage: https://github.com/mickeu/Reka
   icon: play.rectangle.fill
@@ -86,8 +86,8 @@ mitm:
   auto-quic-block: true
 
 rules:
-  - "AND,((SRC-IP-CIDR,100.64.0.0/10),(DOMAIN-SUFFIX,googlevideo.com)),{{arg.youtube-policy}}"
-  - "AND,((SRC-IP-CIDR,100.64.0.0/10),(DOMAIN,youtubei.googleapis.com)),{{arg.youtube-policy}}"
+  - "AND,((SRC-IP-CIDR,100.64.0.0/10),(DOMAIN-SUFFIX,googlevideo.com)),youtube"
+  - "AND,((SRC-IP-CIDR,100.64.0.0/10),(DOMAIN,youtubei.googleapis.com)),youtube"
   - "AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,UDP)),reject"
   - "AND,((DOMAIN,youtubei.googleapis.com),(NETWORK,UDP)),reject"
 
