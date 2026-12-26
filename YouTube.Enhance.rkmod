@@ -1,0 +1,89 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: mickeu.youtube-enhance
+  name: Youtube (Music) Enhance
+  description: 适用于 Youtube & Youtube Music。exit node/tailnet 入站设备放行，避免 UDP REJECT 导致 tailnet 设备打不开 YouTube。由 Surge 模块转换。
+  version: 1.0.0
+  author: mickeu
+  homepage: https://github.com/mickeu/Reka
+  category: youtube
+  tags: [youtube, youtube-music]
+  platforms: [ios, macos]
+
+permissions:
+  fetch: true
+  notify: false
+
+arguments:
+  block-upload:
+    type: bool
+    default: true
+    label: 屏蔽上传按钮
+  block-immersive:
+    type: bool
+    default: true
+    label: 屏蔽选段按钮
+  block-shorts:
+    type: bool
+    default: true
+    label: 屏蔽 Shorts 按钮
+  caption-lang:
+    type: string
+    default: off
+    label: 字幕翻译语言
+    description: Google Translate 语言代码，off 关闭翻译。
+  lyric-lang:
+    type: string
+    default: off
+    label: 歌词翻译语言
+    description: Google Translate 语言代码，off 关闭翻译。
+  debug:
+    type: bool
+    default: false
+    label: 启用调试模式
+    description: 输出更多日志。
+  youtube-policy:
+    type: policy
+    default: youtube
+    label: YouTube 策略组
+    description: tailnet 入站设备访问 YouTube 时走的策略组，按自己配置里的策略组选择。
+
+mitm:
+  hostnames:
+    - "*.googlevideo.com"
+    - youtubei.googleapis.com
+  auto-quic-block: true
+
+rules:
+  - "AND,((SRC-IP-CIDR,100.64.0.0/10),(DOMAIN-SUFFIX,googlevideo.com)),{{arg.youtube-policy}}"
+  - "AND,((SRC-IP-CIDR,100.64.0.0/10),(DOMAIN,youtubei.googleapis.com)),{{arg.youtube-policy}}"
+  - "AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,UDP)),reject"
+  - "AND,((DOMAIN,youtubei.googleapis.com),(NETWORK,UDP)),reject"
+
+map-local:
+  - id: youtube-initplayback-oad
+    match: ^https?://[\w-]+\.googlevideo\.com/initplayback.+&oad
+    data-type: text
+    data: ""
+    status-code: 200
+
+script-sources:
+  youtube-response:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js
+    sha256: f98483d5f5017514f82502253c0db5ce2d4ffb7839887aa2cadc22666f5a7f12
+    interval: 86400
+
+scripts:
+  - id: youtube-response
+    name: youtube.response
+    on: http-response
+    api: legacy
+    pattern: ^https://youtubei\.googleapis\.com/(youtubei/v1/(browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch))(\?(.*))?$
+    requires-body: true
+    binary-body-mode: true
+    max-size: -1
+    timeout: 5
+    argument: '{"lyricLang":"{{arg.lyric-lang}}","captionLang":"{{arg.caption-lang}}","blockUpload":{{arg.block-upload}},"blockImmersive":{{arg.block-immersive}},"blockShorts":{{arg.block-shorts}},"debug":{{arg.debug}}}'
+    source: youtube-response
